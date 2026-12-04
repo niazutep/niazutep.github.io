@@ -57,9 +57,11 @@
     <nav aria-label="Sections" class="order-last md:order-none w-full md:w-auto overflow-x-auto -mx-1 md:mx-0">
       <div role="tablist" aria-label="Portfolio sections" class="flex items-center gap-1 text-sm font-semibold text-slate-600 whitespace-nowrap px-1">
         <a role="tab" id="tab-about" href="#about" aria-controls="panel-about" aria-selected="true" class="tab-link">About</a>
+        <a role="tab" id="tab-news" href="#news" aria-controls="panel-news" aria-selected="false" tabindex="-1" class="tab-link">News</a>
         <a role="tab" id="tab-education" href="#education" aria-controls="panel-education" aria-selected="false" tabindex="-1" class="tab-link">Education</a>
         <a role="tab" id="tab-experience" href="#experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1" class="tab-link">Experience</a>
         <a role="tab" id="tab-research" href="#research" aria-controls="panel-research" aria-selected="false" tabindex="-1" class="tab-link">Research</a>
+        <a role="tab" id="tab-publications" href="#publications" aria-controls="panel-publications" aria-selected="false" tabindex="-1" class="tab-link">Publications</a>
         <a role="tab" id="tab-projects" href="#projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" class="tab-link">Projects</a>
         <a role="tab" id="tab-skills" href="#skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1" class="tab-link">Skills</a>
       </div>
@@ -163,6 +165,15 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- ---------------------- NEWS ---------------------- -->
+      <div id="panel-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0" class="space-y-6" hidden>
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-blue-700">Academic Journey</span>
+          <h2 class="font-serif text-2xl font-bold text-slate-900 mt-1">News and Timeline</h2>
+        </div>
+        <!-- NEWS TIMELINE: month-by-month entries go here, newest first. -->
       </div>
 
       <!-- ---------------------- EDUCATION ---------------------- -->
@@ -407,6 +418,21 @@
         </div>
       </div>
 
+      <!-- ---------------------- PUBLICATIONS ---------------------- -->
+      <div id="panel-publications" role="tabpanel" aria-labelledby="tab-publications" tabindex="0" class="space-y-6" hidden>
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-blue-700">Peer-Reviewed Work</span>
+          <h2 class="font-serif text-2xl font-bold text-slate-900 mt-1">Publications</h2>
+        </div>
+
+        <!-- Add each publication as an entry in this list, newest first. -->
+        <ol class="space-y-4" id="publication-list"></ol>
+
+        <div class="bg-white border border-dashed border-slate-300 rounded-xl p-6 text-center">
+          <p class="text-sm text-slate-700 leading-relaxed">Publications will be listed here soon.</p>
+        </div>
+      </div>
+
       <!-- ---------------------- PROJECTS ---------------------- -->
       <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" class="space-y-6" hidden>
         <div>
@@ -537,7 +563,7 @@
 
 <script>
 (function () {
-  var ids = ['about', 'education', 'experience', 'research', 'projects', 'skills'];
+  var ids = ['about', 'news', 'education', 'experience', 'research', 'publications', 'projects', 'skills'];
   var tabs = {}, panels = {};
   ids.forEach(function (id) {
     tabs[id] = document.getElementById('tab-' + id);
